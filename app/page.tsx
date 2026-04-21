@@ -93,6 +93,7 @@ export default function HomePage() {
                   alt="Signature Dish"
                   fill
                   className="object-cover transition-transform duration-[2s] group-hover:scale-110"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -151,8 +152,8 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Link href={`/menu?category=${cat.id}`}>
-                  <Image src={cat.img} alt={cat.label} fill className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-60" />
+                <Link href={`/menu?category=${cat.id}`} className="relative block h-full">
+                  <Image src={cat.img} alt={cat.label} fill className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-60" sizes="(max-width: 768px) 50vw, 33vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
                   
                   <div className="absolute inset-0 p-4 sm:p-8 flex flex-col justify-between z-10">
@@ -231,11 +232,11 @@ export default function HomePage() {
               </div>
 
               <div className="relative hidden md:block">
-                <div className="aspect-square rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-white/10 rotate-2 shadow-2xl">
-                  <Image src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000" fill alt="Atmosphere" className="object-cover" />
+                <div className="aspect-square rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-white/10 rotate-2 shadow-2xl relative">
+                  <Image src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000" fill alt="Atmosphere" className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
                 </div>
                 <div className="absolute -bottom-10 -left-10 aspect-square w-48 sm:w-64 rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden border-8 border-[#050505] -rotate-3 shadow-2xl">
-                   <Image src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=600" fill alt="Chef" className="object-cover" />
+                   <Image src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=600" fill alt="Chef" className="object-cover" sizes="256px" />
                 </div>
               </div>
             </div>
