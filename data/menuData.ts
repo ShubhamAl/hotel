@@ -245,7 +245,7 @@ export const menuItems: MenuItem[] = [
     name: "Gulab Jamun",
     price: 120,
     category: "desserts",
-    image: "https://images.unsplash.com/photo-1666490544733-b1e6547a42c2?w=400&q=80",
+    image: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&q=80",
     veg: true,
     rating: 4.8,
     description: "Soft milk-solid dumplings soaked in rose-flavoured sugar syrup.",

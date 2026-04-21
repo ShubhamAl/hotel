@@ -1,164 +1,122 @@
 "use client";
 
 import Link from "next/link";
-import { Flame, MapPin, Phone, Clock, ArrowUpRight, Mail } from "lucide-react";
-import { motion } from "framer-motion";
-
-function InstagramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
-
-function TwitterIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
-    </svg>
-  );
-}
+import { Flame, MapPin, Phone, Mail, Clock, ArrowUpRight, Globe, Heart, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#050505] overflow-hidden border-t border-white/5 mt-20">
-      {/* Decorative background element */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#FF6B35]/50 to-transparent" />
+    <footer className="bg-[#080808] border-t border-white/5 pt-20 pb-8 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        
+        {/* ── Top CTA Banner ── */}
+        <div className="bg-gradient-to-r from-[#FF6B35]/10 to-[#FFC857]/5 border border-white/5 rounded-[2.5rem] p-8 sm:p-12 mb-16 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left">
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">Ready to Experience the Flavors?</h3>
+            <p className="text-gray-400 text-sm font-medium">Reserve your table or order directly from our menu.</p>
+          </div>
+          <Link href="/menu">
+            <button className="group bg-white text-black px-8 py-4 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-[#FF6B35] hover:text-white transition-all duration-500 flex items-center gap-2 whitespace-nowrap">
+              View Menu <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
+          </Link>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
-
-          {/* Brand & Newsletter Section */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-4">
-              <Link href="/" className="flex items-center gap-3 group w-fit">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF6B35] to-[#FFC857] flex items-center justify-center shadow-[0_0_20px_rgba(255,107,53,0.3)] group-hover:scale-105 transition-transform">
-                  <Flame size={24} className="text-white fill-current" />
-                </div>
-                <div>
-                  <span className="text-2xl font-black tracking-tight text-white uppercase">
-                    Spice<span className="text-[#FF6B35]">Route</span>
-                  </span>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#666] font-bold">Modern Indian Kitchen</p>
-                </div>
-              </Link>
-              <p className="text-gray-400 text-lg leading-relaxed max-w-md font-medium">
-                Elevating heritage Indian flavors into a contemporary dining experience. Join us on a journey of spice and soul.
-              </p>
-            </div>
-
-            <div className="flex gap-4">
-              {[
-                { Icon: InstagramIcon, label: "Instagram" },
-                { Icon: FacebookIcon, label: "Facebook" },
-                { Icon: TwitterIcon, label: "X" }
-              ].map(({ Icon, label }, i) => (
-                <motion.button
-                  key={i}
-                  whileHover={{ y: -4 }}
-                  className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#FF6B35] hover:border-[#FF6B35] transition-all duration-300"
-                  aria-label={label}
-                >
-                  <Icon />
-                </motion.button>
-              ))}
-            </div>
+        {/* ── Main Grid ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link href="/" className="flex items-center gap-3 mb-6">
+              <div className="bg-gradient-to-br from-orange-600 to-amber-600 p-2.5 rounded-full shadow-[0_0_20px_rgba(234,88,12,0.3)]">
+                <Flame size={20} className="text-white fill-white/20" />
+              </div>
+              <div>
+                <h2 className="text-xl font-serif font-bold tracking-tight text-white leading-none">
+                  SPICE <span className="text-orange-500 font-light italic">ROUTE</span>
+                </h2>
+              </div>
+            </Link>
+            <p className="text-gray-500 text-sm leading-relaxed font-medium max-w-xs">
+              A curated culinary voyage through the royal kitchens of India, reimagined for the modern palate.
+            </p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="lg:col-span-3">
-            <h4 className="text-white text-xs font-black uppercase tracking-[0.2em] mb-8">Navigation</h4>
-            <ul className="grid grid-cols-1 gap-4">
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-6">Navigate</h4>
+            <ul className="space-y-3">
               {[
                 { href: "/", label: "Home" },
                 { href: "/menu", label: "Our Menu" },
-                { href: "/order", label: "Order History" },
+                { href: "/order", label: "My Order" },
                 { href: "/checkout", label: "Checkout" },
-                { href: "/about", label: "Our Story" },
               ].map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="group flex items-center text-gray-400 hover:text-white transition-colors duration-300 font-medium"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight size={14} className="ml-1 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all" />
+                <li key={link.href}>
+                  <Link href={link.href} className="text-gray-500 hover:text-white text-sm font-medium transition-colors flex items-center gap-2 group">
+                    <span className="h-px w-0 group-hover:w-4 bg-[#FF6B35] transition-all duration-300" />
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div className="lg:col-span-4 bg-white/[0.03] border border-white/10 rounded-[2rem] p-8 space-y-6">
-            <h4 className="text-white text-xs font-black uppercase tracking-[0.2em]">Contact & Location</h4>
-            <div className="space-y-5">
-              <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#FF6B35]/10 flex items-center justify-center shrink-0">
-                  <MapPin size={18} className="text-[#FF6B35]" />
-                </div>
-                <div>
-                  <p className="text-white font-semibold text-sm">Find Us</p>
-                  <p className="text-gray-400 text-sm leading-snug mt-1">12, Flavour Street, Bandra West,<br />Mumbai — 400050</p>
-                </div>
-              </div>
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-6">Find Us</h4>
+            <ul className="space-y-4">
+              <li className="flex gap-3 items-start">
+                <MapPin size={16} className="text-[#FF6B35] mt-0.5 shrink-0" />
+                <span className="text-gray-500 text-sm font-medium">Dombivli East, Maharashtra, India</span>
+              </li>
+              <li className="flex gap-3 items-center">
+                <Phone size={16} className="text-[#FF6B35] shrink-0" />
+                <span className="text-gray-500 text-sm font-medium">+91 98XXX XXXXX</span>
+              </li>
+              <li className="flex gap-3 items-center">
+                <Mail size={16} className="text-[#FF6B35] shrink-0" />
+                <span className="text-gray-500 text-sm font-medium">hello@spiceroute.in</span>
+              </li>
+            </ul>
+          </div>
 
-              <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#FF6B35]/10 flex items-center justify-center shrink-0">
-                  <Phone size={18} className="text-[#FF6B35]" />
-                </div>
-                <div>
-                  <p className="text-white font-semibold text-sm">Call Us</p>
-                  <p className="text-gray-400 text-sm mt-1">+91 98765 43210</p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#FF6B35]/10 flex items-center justify-center shrink-0">
-                  <Clock size={18} className="text-[#FF6B35]" />
-                </div>
-                <div>
-                  <p className="text-white font-semibold text-sm">Hours</p>
-                  <p className="text-gray-400 text-sm mt-1">Open daily: 11:00 AM – 11:30 PM</p>
-                </div>
-              </div>
+          {/* Hours */}
+          <div>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-6">Hours</h4>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-2">
+                <Clock size={14} className="text-[#FF6B35]" />
+                <span className="text-gray-500 text-sm font-medium">Mon - Fri: 11 AM – 11 PM</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock size={14} className="text-[#FF6B35]" />
+                <span className="text-gray-500 text-sm font-medium">Sat - Sun: 10 AM – 12 AM</span>
+              </li>
+            </ul>
+            <div className="flex gap-3 mt-8">
+              {[
+                { icon: <Globe size={18} />, label: "Website" },
+                { icon: <Heart size={18} />, label: "Likes" },
+                { icon: <MessageCircle size={18} />, label: "Chat" },
+              ].map((social) => (
+                <button key={social.label} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#FF6B35] hover:border-[#FF6B35] transition-all duration-300">
+                  {social.icon}
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
-            <p className="text-gray-600 text-[11px] font-medium tracking-wide">
-              © {new Date().getFullYear()} SPICE ROUTE. CRAFTED BY SHUBHAM ALANDKAR.
-            </p>
-            <div className="hidden md:block w-1 h-1 rounded-full bg-gray-800" />
-            <p className="text-gray-600 text-[11px] uppercase font-bold tracking-widest">Mumbai, India</p>
-          </div>
-
-          <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.02] border border-white/5">
-            <div className="relative flex items-center justify-center">
-              <span className="absolute w-2 h-2 rounded-full bg-[#4CAF50] animate-ping" />
-              <span className="relative w-2 h-2 rounded-full bg-[#4CAF50]" />
-            </div>
-            <span className="text-gray-400 text-[10px] font-black uppercase tracking-tighter">Live Demo Environment</span>
-          </div>
+        {/* ── Bottom Bar ── */}
+        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-600 text-[10px] font-bold uppercase tracking-widest">
+            © {new Date().getFullYear()} Spice Route. All rights reserved.
+          </p>
+          <p className="text-gray-700 text-[10px] font-bold uppercase tracking-widest">
+            Demo Project — No Real Orders
+          </p>
         </div>
       </div>
-
-      {/* Subtle radial glow */}
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FF6B35]/10 blur-[120px] pointer-events-none rounded-full" />
     </footer>
   );
 }
