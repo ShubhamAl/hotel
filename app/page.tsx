@@ -3,7 +3,7 @@
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star, Flame, CheckCircle2, Trophy } from "lucide-react";
+import { ArrowRight, Star, Flame, CheckCircle2, Trophy, ChefHat, Wheat, Cake, CupSoda } from "lucide-react";
 import { menuItems } from "@/data/menuData";
 import FoodCard from "@/components/FoodCard";
 import Footer from "@/components/Footer";
@@ -137,11 +137,11 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-6">
             {[
-              { id: "starters", label: "Starters", icon: "🥗", span: "col-span-2 lg:col-span-3", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800" },
-              { id: "mains", label: "Mains", icon: "🍛", span: "col-span-2 lg:col-span-3", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=800" },
-              { id: "biryani", label: "Biryani", icon: "🍚", span: "col-span-1 md:col-span-2 lg:col-span-2", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=800" },
-              { id: "desserts", label: "Desserts", icon: "🍮", span: "col-span-1 md:col-span-2 lg:col-span-2", img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=800" },
-              { id: "drinks", label: "Drinks", icon: "🥛", span: "col-span-2 md:col-span-4 lg:col-span-2", img: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?q=80&w=600" },
+              { id: "starters", label: "Starters", icon: <Flame size={20} className="text-white" />, span: "col-span-2 lg:col-span-3", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800" },
+              { id: "mains", label: "Mains", icon: <ChefHat size={20} className="text-white" />, span: "col-span-2 lg:col-span-3", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=800" },
+              { id: "biryani", label: "Biryani", icon: <Wheat size={20} className="text-white" />, span: "col-span-1 md:col-span-2 lg:col-span-2", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=800" },
+              { id: "desserts", label: "Desserts", icon: <Cake size={20} className="text-white" />, span: "col-span-1 md:col-span-2 lg:col-span-2", img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=800" },
+              { id: "drinks", label: "Drinks", icon: <CupSoda size={20} className="text-white" />, span: "col-span-2 md:col-span-4 lg:col-span-2", img: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?q=80&w=600" },
             ].map((cat, i) => (
               <motion.div
                 key={cat.id}
@@ -156,7 +156,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
                   
                   <div className="absolute inset-0 p-4 sm:p-8 flex flex-col justify-between z-10">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-xl border border-white/10 flex items-center justify-center text-base sm:text-xl group-hover:bg-orange-600 transition-colors duration-500">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-xl border border-white/10 flex items-center justify-center group-hover:bg-orange-600 transition-colors duration-500">
                       {cat.icon}
                     </div>
                     <div>

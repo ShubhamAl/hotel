@@ -2,7 +2,17 @@
 
 import { motion } from "framer-motion";
 import { categories } from "@/data/menuData";
-import { Leaf } from "lucide-react";
+import { Leaf, LayoutGrid, Flame, ChefHat, Wheat, CircleDot, Cake, CupSoda } from "lucide-react";
+
+const iconMap: Record<string, React.ReactNode> = {
+  "grid": <LayoutGrid size={16} />,
+  "flame": <Flame size={16} />,
+  "chef-hat": <ChefHat size={16} />,
+  "wheat": <Wheat size={16} />,
+  "circle-dot": <CircleDot size={16} />,
+  "cake": <Cake size={16} />,
+  "cup-soda": <CupSoda size={16} />,
+};
 
 interface CategoryTabsProps {
   active: string;
@@ -37,7 +47,7 @@ export default function CategoryTabs({ active, onChange, vegFilter, onVegToggle 
                 />
               )}
               
-              <span className="text-base sm:text-lg">{cat.icon}</span>
+              <span className="opacity-80">{iconMap[cat.icon] || null}</span>
               <span className="hidden sm:inline">{cat.label}</span>
             </button>
           );

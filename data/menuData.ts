@@ -11,13 +11,13 @@ export interface MenuItem {
 }
 
 export const categories = [
-  { id: "all", label: "All", icon: "🍽️" },
-  { id: "starters", label: "Starters", icon: "🥗" },
-  { id: "mains", label: "Main Course", icon: "🍛" },
-  { id: "biryani", label: "Biryani", icon: "🍚" },
-  { id: "breads", label: "Breads", icon: "🫓" },
-  { id: "desserts", label: "Desserts", icon: "🍮" },
-  { id: "drinks", label: "Drinks", icon: "🥛" },
+  { id: "all", label: "All", icon: "grid" },
+  { id: "starters", label: "Starters", icon: "flame" },
+  { id: "mains", label: "Main Course", icon: "chef-hat" },
+  { id: "biryani", label: "Biryani", icon: "wheat" },
+  { id: "breads", label: "Breads", icon: "circle-dot" },
+  { id: "desserts", label: "Desserts", icon: "cake" },
+  { id: "drinks", label: "Drinks", icon: "cup-soda" },
 ];
 
 export const menuItems: MenuItem[] = [
@@ -60,7 +60,7 @@ export const menuItems: MenuItem[] = [
     name: "Masala Dosa",
     price: 150,
     category: "starters",
-    image: "https://images.unsplash.com/photo-1694849827688-4cca09ec36b3?w=400&q=80",
+    image: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&q=80",
     veg: true,
     rating: 4.6,
     description: "Crispy rice crepe filled with spiced potato filling, served with sambar and chutneys.",
@@ -223,7 +223,7 @@ export const menuItems: MenuItem[] = [
     name: "Tandoori Roti",
     price: 45,
     category: "breads",
-    image: "https://images.unsplash.com/photo-1603569283847-aa295f0d28a0?w=400&q=80",
+    image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80",
     veg: true,
     rating: 4.3,
     description: "Whole wheat bread baked fresh in a clay tandoor oven.",
@@ -233,7 +233,7 @@ export const menuItems: MenuItem[] = [
     name: "Cheese Naan",
     price: 100,
     category: "breads",
-    image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8ad7?w=400&q=80",
+    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80",
     veg: true,
     rating: 4.6,
     description: "Naan stuffed with melted cheese and herbs — crowd favourite.",
