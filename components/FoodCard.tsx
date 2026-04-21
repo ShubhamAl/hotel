@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Check, ShoppingCart, Zap, Star } from "lucide-react";
+import { Plus, Check, ShoppingCart, Star } from "lucide-react";
 import { MenuItem } from "@/data/menuData";
 import { useCartStore } from "@/store/useCartStore";
 import { useState } from "react";
@@ -28,12 +28,12 @@ export default function FoodCard({ item, index = 0 }: FoodCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.04 }}
-      className="group relative flex flex-col rounded-[2rem] overflow-hidden cursor-pointer h-full border border-white/5 bg-[#0D0D0D]"
-      style={{ minHeight: "440px" }}
+      transition={{ duration: 0.4, delay: index * 0.03 }}
+      className="group relative flex flex-col rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden cursor-pointer h-full border border-white/5 bg-[#0D0D0D]"
+      style={{ minHeight: "380px" }}
     >
       {/* ── Background Image Section ── */}
       <div className="absolute inset-0">
@@ -46,35 +46,32 @@ export default function FoodCard({ item, index = 0 }: FoodCardProps) {
         />
         {/* Overlay Gradients */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
-        <div className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/0" />
       </div>
 
       {/* ── Top Badges ── */}
-      <div className="relative z-10 flex items-start justify-between p-5">
-        <div className="flex flex-col gap-2">
-           {/* Veg indicator */}
-           <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center bg-black/20 backdrop-blur-md ${
-              item.veg ? "border-[#4CAF50]" : "border-[#F44336]"
-            }`}>
-              <span className={`block w-2.5 h-2.5 rounded-full ${item.veg ? "bg-[#4CAF50]" : "bg-[#F44336]"}`} />
-            </div>
+      <div className="relative z-10 flex items-start justify-between p-4 sm:p-5">
+        {/* Veg indicator */}
+        <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded-md border-2 flex items-center justify-center bg-black/20 backdrop-blur-md ${
+          item.veg ? "border-[#4CAF50]" : "border-[#F44336]"
+        }`}>
+          <span className={`block w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full ${item.veg ? "bg-[#4CAF50]" : "bg-[#F44336]"}`} />
         </div>
 
-        {/* Price Badge - Matching reference */}
-        <div className="bg-black/60 backdrop-blur-xl border border-white/10 text-white font-black text-sm px-4 py-1.5 rounded-full shadow-2xl">
+        {/* Price Badge */}
+        <div className="bg-black/60 backdrop-blur-xl border border-white/10 text-white font-black text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-full shadow-2xl">
           ₹{item.price}
         </div>
       </div>
 
       {/* ── Content Area (Pushed to bottom) ── */}
-      <div className="mt-auto relative z-10 p-6 space-y-4">
+      <div className="mt-auto relative z-10 p-4 sm:p-6 space-y-3 sm:space-y-4">
         
         {/* Title & Description */}
-        <div className="space-y-2">
-          <h3 className="text-white font-black text-2xl tracking-tight leading-none drop-shadow-lg">
+        <div className="space-y-1 sm:space-y-2">
+          <h3 className="text-white font-black text-xl sm:text-2xl tracking-tight leading-none drop-shadow-lg">
             {item.name}
           </h3>
-          <p className="text-white/60 text-xs font-medium leading-relaxed line-clamp-2">
+          <p className="text-white/60 text-[10px] sm:text-xs font-medium leading-relaxed line-clamp-2">
             {item.description}
           </p>
         </div>
@@ -82,20 +79,20 @@ export default function FoodCard({ item, index = 0 }: FoodCardProps) {
         {/* Stats Row */}
         <div className="flex items-center gap-2">
           {item.popular && (
-            <span className="bg-[#FF6B35]/20 border border-[#FF6B35]/40 text-[#FF6B35] text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest">
-               Best Seller
+            <span className="bg-[#FF6B35]/20 border border-[#FF6B35]/40 text-[#FF6B35] text-[8px] sm:text-[9px] font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-widest">
+               Must Try
             </span>
           )}
-          <div className="flex items-center gap-1 bg-white/5 border border-white/10 px-2 py-1 rounded-full">
-            <Star size={10} className="text-[#FFC857] fill-[#FFC857]" />
-            <span className="text-white text-[10px] font-bold">{item.rating}</span>
+          <div className="flex items-center gap-1 bg-white/5 border border-white/10 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-white text-[9px] sm:text-[10px] font-bold">
+            <Star size={8} className="text-[#FFC857] fill-[#FFC857]" />
+            <span>{item.rating}</span>
           </div>
         </div>
 
-        {/* CTA Button - Matches reference 1:1 */}
+        {/* CTA Button */}
         <button
           onClick={handleAdd}
-          className={`relative w-full py-4 rounded-[1.2rem] font-black text-xs uppercase tracking-widest transition-all duration-300 active:scale-[0.96] flex items-center justify-center gap-2 shadow-2xl ${
+          className={`relative w-full py-3 sm:py-4 rounded-[1rem] sm:rounded-[1.2rem] font-black text-[10px] sm:text-xs uppercase tracking-widest transition-all duration-300 active:scale-[0.96] flex items-center justify-center gap-2 shadow-2xl ${
             added
               ? "bg-[#4CAF50] text-white"
               : inCart
@@ -107,24 +104,24 @@ export default function FoodCard({ item, index = 0 }: FoodCardProps) {
             {added ? (
               <motion.div
                 key="added"
-                initial={{ y: 15, opacity: 0 }}
+                initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -15, opacity: 0 }}
+                exit={{ y: -10, opacity: 0 }}
                 className="flex items-center gap-2"
               >
-                <Check size={16} strokeWidth={4} />
-                Added!
+                <Check size={14} strokeWidth={4} />
+                Added
               </motion.div>
             ) : (
               <motion.div
                 key="add"
-                initial={{ y: 15, opacity: 0 }}
+                initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -15, opacity: 0 }}
+                exit={{ y: -10, opacity: 0 }}
                 className="flex items-center gap-2"
               >
-                <ShoppingCart size={16} strokeWidth={2.5} />
-                {inCart ? `Add More (${inCart.quantity})` : "Add to cart"}
+                <ShoppingCart size={14} strokeWidth={2.5} />
+                {inCart ? `More (${inCart.quantity})` : "Add"}
               </motion.div>
             )}
           </AnimatePresence>
@@ -132,7 +129,7 @@ export default function FoodCard({ item, index = 0 }: FoodCardProps) {
       </div>
 
       {/* Subtle Bottom Glow on Hover */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#FF6B35]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#FF6B35]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
     </motion.div>
   );
 }

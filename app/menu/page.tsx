@@ -33,7 +33,7 @@ function MenuContent() {
     <div className="min-h-screen bg-[#050505] pb-20 selection:bg-[#FF6B35]/30">
       
       {/* ── MENU HEADER — Clean dark with ambient glow ── */}
-      <section className="relative pt-28 sm:pt-36 pb-10 sm:pb-14 overflow-hidden">
+      <section className="relative pt-20 sm:pt-36 pb-10 sm:pb-14 overflow-hidden">
         {/* Ambient gradients instead of an image */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[radial-gradient(circle,#FF6B3512,transparent_70%)] pointer-events-none" />
         <div className="absolute -top-20 -right-40 w-[500px] h-[500px] bg-[radial-gradient(circle,#FFC85708,transparent_60%)] pointer-events-none" />
